@@ -11,7 +11,9 @@ export class LoginPage {
     this.page = page;
     this.usernameInput = this.page.locator("#user-name");
     this.passwordInput = this.page.locator("#password");
-    this.loginButton = this.page.getByRole("button", { name: "Login" });
+    this.loginButton = this.page
+      .getByRole("button", { name: "Login" })
+      .or(this.page.locator("#login-button"));
     this.errorMessage = this.page.locator('[data-test="error"]');
   }
 
@@ -42,7 +44,7 @@ export class LoginPage {
     await expect(this.page).toHaveScreenshot(
       "test-results/screenshots/login-page.png",
     );
-    
+
     await this.usernameInput.pressSequentially(username);
     await this.passwordInput.fill(password);
   }
