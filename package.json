@@ -1,0 +1,36 @@
+{
+  "name": "aim-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "e2e": "playwright test --project=chromium",
+    "e2eAPI": "playwright test",
+    "e2eUI": "playwright test --project=chromium --ui",
+    "lint": "eslint . && echo ESLint passed successfully. no errors or warnings found.",
+    "lint:fix": "eslint . --fix",
+    "prettier": "prettier . --check",
+    "prettier:fix": "prettier . --write",
+    "pre-commit": "yarn lint && yarn prettier",
+    "prepare": "husky"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-playwright": "^1.0.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "yarn@4.19.0",
+  "dependencies": {
+    "env-cmd": "^11.0.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3"
+  }
+}
