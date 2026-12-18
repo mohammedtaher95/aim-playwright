@@ -42,6 +42,7 @@ export class LoginPage {
     await expect(this.page).toHaveScreenshot(
       "test-results/screenshots/login-page.png",
     );
+    
     await this.usernameInput.pressSequentially(username);
     await this.passwordInput.fill(password);
   }
