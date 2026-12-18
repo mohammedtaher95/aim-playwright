@@ -43,7 +43,7 @@ pipeline {
                     keepAll: true,
                     reportDir: 'playwright-report',
                     reportFiles: 'index.html',
-                    reportName: "Playwright Report"
+                    reportName: "Playwright Report",
                     reportTitles: params.suite + " Suite on " + env.JOB_BASE_NAME + " Environment"
                 ])
             }
