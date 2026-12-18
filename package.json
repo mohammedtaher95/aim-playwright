@@ -7,6 +7,9 @@
     "e2e": "playwright test --project=chromium",
     "e2eAPI": "playwright test",
     "e2eUI": "playwright test --project=chromium --ui",
+    "e2eDev": "env-cmd --no-override -f .env.Dev playwright test --project=chromium",
+    "e2ePreprod": "env-cmd --no-override -f .env.Preprod playwright test --project=chromium",
+    "e2eProd": "env-cmd --no-override -f .env.Prod playwright test --project=chromium",
     "lint": "eslint . && echo ESLint passed successfully. no errors or warnings found.",
     "lint:fix": "eslint . --fix",
     "prettier": "prettier . --check",
@@ -21,6 +24,7 @@
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@typescript-eslint/parser": "^8.76.0",
+    "dotenv": "^18.0.10",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-playwright": "^1.0.0",
     "globals": "^17.15.0",
@@ -32,6 +36,7 @@
     "commitlint": "^21.3.0",
     "env-cmd": "^11.0.0",
     "eslint": "^10.17.0",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "tsc": "^2.0.4"
   }
 }

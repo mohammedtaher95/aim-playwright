@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import "dotenv/config";
 
 /**
  * Read environment variables from file.
@@ -23,7 +24,7 @@ export default defineConfig({
   workers: 2,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
-    ["html", { open: "always", outputFolder: "test-results/html-report" }],
+    ["html", { open: "always", outputFolder: "playwright-report" }],
     ["list"],
     ["junit", { outputFile: "test-results/results.xml" }],
     ["json", { outputFile: "test-results/results.json" }],
@@ -31,10 +32,10 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: "http://saucedemo.com",
+    baseURL: process.env.BASE_URL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    headless: true,
+    headless: false,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "on-first-retry",
@@ -42,7 +43,7 @@ export default defineConfig({
     navigationTimeout: 1 * 30 * 1000,
     bypassCSP: true,
     ignoreHTTPSErrors: true,
-    javascriptEnabled: true,
+    javaScriptEnabled: true,
     extraHTTPHeaders: {
       "Content-Type": "application/json",
       Accept: "application/json",

@@ -576,6 +576,7 @@ __metadata:
     "@types/node": "npm:^26.6.12"
     "@typescript-eslint/parser": "npm:^8.76.0"
     commitlint: "npm:^21.3.0"
+    dotenv: "npm:^18.0.10"
     env-cmd: "npm:^11.0.0"
     eslint: "npm:^10.17.0"
     eslint-config-prettier: "npm:^9.1.0"
@@ -583,6 +584,7 @@ __metadata:
     globals: "npm:^17.15.0"
     husky: "npm:^9.1.7"
     prettier: "npm:^3.10.3"
+    tsc: "npm:^2.0.4"
     typescript: "npm:^5.9.3"
   languageName: unknown
   linkType: soft
@@ -779,6 +781,15 @@ __metadata:
   version: 0.1.4
   resolution: "deep-is@npm:0.1.4"
   checksum: 10c0/7f0ee496e0dff14a573dc6127f14c95061b448b87b995fc96c017ce0a1e66af1675e73f1d6064407975bc4ea6ab679497a29fff7b5b9c4e99cb10797c1ad0b4c
+  languageName: node
+  linkType: hard
+
+"dotenv@npm:^18.0.10":
+  version: 18.0.10
+  resolution: "dotenv@npm:18.0.10"
+  bin:
+    dotenv: dist/cli.cjs
+  checksum: 10c0/f07945aeb35f78fe54495025fb10c155cbefa15bdd04a4063aba8519d2756c647ce43f3e0cacbab1e5a7200376f740cbe3e4e7432571ecf4d99eeade7c1dd3a7
   languageName: node
   linkType: hard
 
@@ -1542,6 +1553,15 @@ __metadata:
   peerDependencies:
     typescript: ">=4.8.4"
   checksum: 10c0/767849383c114e7f1971fa976b20e73ac28fd0c70d8d65c0004790bf4d8f89888c7e4cf6d5949f9c1beae9bc3c64835bef77bbe27fddf45a3c7b60cebcf85c8c
+  languageName: node
+  linkType: hard
+
+"tsc@npm:^2.0.4":
+  version: 2.0.4
+  resolution: "tsc@npm:2.0.4"
+  bin:
+    tsc: bin/tsc
+  checksum: 10c0/4651d344891d995e62ab7ca64ce0a8597bbdc2d392886c9956d15caab4dc9bfe86e759d3385b3f97c49fb5294194a161d6812673e3f51e46357c82482f32c3ab
   languageName: node
   linkType: hard
 
