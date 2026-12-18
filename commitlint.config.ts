@@ -30,3 +30,5 @@ const configuration: UserConfig = {
     ],
   },
 };
+
+export default configuration;
