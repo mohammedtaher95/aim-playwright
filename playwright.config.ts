@@ -7,7 +7,7 @@ import "dotenv/config";
  */
 // import dotenv from 'dotenv';
 // import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+// dotenv.config({ path: path.resolve(__dirname, '.env') }); 
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -15,13 +15,13 @@ import "dotenv/config";
 export default defineConfig({
   testDir: "./tests",
   /* Run tests in files in parallel */
-  fullyParallel: false,
+  fullyParallel: process.env.ENVIRONMENT === "Production" ? true : false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: 2,
   /* Opt out of parallel tests on CI. */
-  workers: 2,
+  workers: process.env.ENVIRONMENT === "Production" ? 2 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["html", { open: "always", outputFolder: "playwright-report" }],
