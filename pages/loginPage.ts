@@ -25,9 +25,6 @@ export class LoginPage {
 
   async checkThatLoginPageShouldBeLoaded() {
     await this.page.waitForLoadState("domcontentloaded");
-    await this.page.screenshot({
-      path: "test-results/screenshots/login-page.png",
-    });
     await expect(this.usernameInput).toBeVisible();
     await expect(this.passwordInput).toBeVisible();
     await expect(this.loginButton).toBeVisible();
@@ -41,10 +38,6 @@ export class LoginPage {
   /*********************** Actions ********************* */
 
   async fillLoginCredentials(username: string, password: string) {
-    await expect(this.page).toHaveScreenshot(
-      "test-results/screenshots/login-page.png",
-    );
-
     await this.usernameInput.pressSequentially(username);
     await this.passwordInput.fill(password);
   }

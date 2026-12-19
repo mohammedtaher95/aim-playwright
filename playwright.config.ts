@@ -25,6 +25,10 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["html", { open: "always", outputFolder: "playwright-report" }],
+    [
+      "./reporters/customHtmlReporter.ts",
+      { outputFile: "test-results/custom-html-report.html" },
+    ],
     ["list"],
     ["junit", { outputFile: "test-results/results.xml" }],
     ["json", { outputFile: "test-results/results.json" }],
@@ -35,7 +39,7 @@ export default defineConfig({
     baseURL: process.env.BASE_URL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    headless: false,
+    headless: true,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "on-first-retry",

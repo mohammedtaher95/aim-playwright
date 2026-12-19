@@ -4,10 +4,12 @@ import { UserTypes } from "../constants/userTypes";
 export class InventoryPage {
   readonly page: Page;
   readonly inventoryList: Locator;
+  readonly cartButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.inventoryList = this.page.locator(".inventory_list");
+    this.cartButton = this.page.getByRole("button", { name: /^Cart,/ });
   }
 
   async checkThatInventoryPageShouldBeLoaded(userType: UserTypes) {
@@ -29,5 +31,39 @@ export class InventoryPage {
           "test-results/screenshots/performance-glitch-user-inventory-page.png",
         );
     }
+  }
+
+  async addProductToCart(productName: string) {
+    const product = this.inventoryList
+      .locator(".inventory_item")
+      .filter({ hasText: productName });
+    await expect(product).toHaveCount(1);
+    await product
+      .getByRole("button", { name: "Add to cart", exact: true })
+      .click();
+    await expect(
+      product.getByRole("button", { name: "Remove", exact: true }),
+    ).toBeVisible();
+  }
+
+  async removeProductFromCart(productName: string) {
+    const product = this.inventoryList
+      .locator(".inventory_item")
+      .filter({ hasText: productName });
+    await expect(product).toHaveCount(1);
+    await product.getByRole("button", { name: "Remove", exact: true }).click();
+    await expect(
+      product.getByRole("button", { name: "Add to cart", exact: true }),
+    ).toBeVisible();
+  }
+
+  async checkThatCartCountShouldBe(expectedCount: number) {
+    const expectedName =
+      expectedCount === 0 ? "Cart, empty" : `Cart, ${expectedCount} items`;
+    await expect(this.cartButton).toHaveAccessibleName(expectedName);
+  }
+
+  async openCart() {
+    await this.cartButton.click();
   }
 }

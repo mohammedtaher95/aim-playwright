@@ -408,6 +408,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@playwright/mcp@npm:^0.0.88":
+  version: 0.0.88
+  resolution: "@playwright/mcp@npm:0.0.88"
+  dependencies:
+    playwright: "npm:1.67.0-alpha-2026-12-17"
+    playwright-core: "npm:1.67.0-alpha-2026-12-17"
+  bin:
+    playwright-mcp: cli.js
+  checksum: 10c0/91c98c166f72e03f37e9564515f952202beeb7e1ab65b5e54bcf196092027db4a08f0c4bbe947817a2d84795af3155bbb34f6a33ec04bce4aa09962ae1a20ff4
+  languageName: node
+  linkType: hard
+
 "@playwright/test@npm:^1.66.0":
   version: 1.66.0
   resolution: "@playwright/test@npm:1.66.0"
@@ -572,6 +584,7 @@ __metadata:
   resolution: "aim-playwright@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
+    "@playwright/mcp": "npm:^0.0.88"
     "@playwright/test": "npm:^1.66.0"
     "@types/node": "npm:^26.6.12"
     "@typescript-eslint/parser": "npm:^8.76.0"
@@ -1411,6 +1424,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"playwright-core@npm:1.67.0-alpha-2026-12-17":
+  version: 1.67.0-alpha-2026-12-17
+  resolution: "playwright-core@npm:1.67.0-alpha-2026-12-17"
+  bin:
+    playwright-core: cli.js
+  checksum: 10c0/2934664cf1fcf877a339b2271973d0c2b2929ca6073fc79a705a898a23aa5a43f6b4247e45db1d77a834fb30a4a3cfc78777c7aabdd311f59d11ca6b79454442
+  languageName: node
+  linkType: hard
+
 "playwright@npm:1.66.0":
   version: 1.66.0
   resolution: "playwright@npm:1.66.0"
@@ -1419,6 +1441,17 @@ __metadata:
   bin:
     playwright: cli.js
   checksum: 10c0/5d1747bb6f1a51cd0b684ee2f9cdd78c4146e166a9e2619066c66b14fbfc76d15faa4bd744c02ca16a3a9d4e4c39c1541e1d6cc84c37116dbaf25d6c68678932
+  languageName: node
+  linkType: hard
+
+"playwright@npm:1.67.0-alpha-2026-12-17":
+  version: 1.67.0-alpha-2026-12-17
+  resolution: "playwright@npm:1.67.0-alpha-2026-12-17"
+  dependencies:
+    playwright-core: "npm:1.67.0-alpha-2026-12-17"
+  bin:
+    playwright: cli.js
+  checksum: 10c0/240164e46f44f3fd91532a23c0e35ee36ccd43b8d9d8b41c903574dc3402a761d9c6de00efa2557c240f53b36df2eaab49e2165650c93330585787146818d8c1
   languageName: node
   linkType: hard
 

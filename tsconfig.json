@@ -47,6 +47,7 @@
   },
   "include": [
     "pages",
+    "reporters",
     "tests",
     "playwright.config.ts",
     "commitlint.config.ts",
